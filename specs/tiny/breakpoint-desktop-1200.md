@@ -2,7 +2,7 @@
 
 **Branch**: `fix-menu-breakpoint` (à jour sur `main` `62f31ce8`)
 **Date**: 2026-09-16
-**Status**: done — DS `4bc7342f`, client `761f8f1` déployé en prod le 2026-09-16 à 13:28 (agent Superset, mesuré au navigateur)
+**Status**: done — DS `4bc7342f`, client `761f8f1` déployé en prod le 2026-09-16 à 13:28 (agent Superset, mesuré au navigateur) ; restes tranchés par l'owner le 2026-09-16, fusionné dans `main`
 **Complexity**: small
 
 ## What
@@ -101,3 +101,16 @@ hors de ce tiny. Les images de colonne unique (`photo-sav`, `carte-reassurance`,
 parce que le commit header `10888cb` la bumpait dans le même déploiement. Un futur patch CSS qui partirait SEUL doit vérifier
 qu'Odoo.sh régénère bien le bundle sans bump (ce matin, Wide 2000 est parti seul et le CSS neuf a été servi en 47 s : le
 bundle d'assets ne dépend pas de la version du module, mais ce n'est mesuré que deux fois).
+
+## Clôture (owner, 2026-09-16, après déploiement)
+
+- **Images à 738 : accepté tel quel.** L'owner tranche : pas de passe de retaillage pour la colonne Tablette qui monte à 1103 ;
+  le rendu actuel convient. Fermé, pas différé.
+- **Descriptions de contrat (`formulaire` prop `presentation`, `faq` prop `presentation`) qui citent « 768 / 992 / 1600 » :
+  laissées telles quelles, à dessein.** Le `graphDigest` est GLOBAL et sensible au contenu (`scripts/odoo/lib/repo-data.ts`) :
+  corriger deux phrases ferait bouger le digest porté par tous les blocs de `components.xml`, `version_guard.js`,
+  `scan-saved-versions.ts`, `inputs.lock.json` et la fixture `version-drift`, puis exigerait un redéploiement client pour que
+  les pages sauvegardées ne soient pas signalées en dérive. Coût disproportionné pour un texte que rien ne rend. La phrase
+  juste est ici et dans `docs/03` ; la corriger dans les contrats se fera au prochain bump RÉEL de chacun (essai fait puis
+  annulé : les deux contrats sont revenus à l'octet, `git status` propre).
+- **Manifeste non bumpé par un patch CSS** : consigné plus haut, rien à faire tant que l'observation tient (deux relevés).
