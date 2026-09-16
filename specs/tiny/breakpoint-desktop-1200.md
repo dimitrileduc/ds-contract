@@ -111,6 +111,8 @@ bundle d'assets ne dépend pas de la version du module, mais ce n'est mesuré qu
   corriger deux phrases ferait bouger le digest porté par tous les blocs de `components.xml`, `version_guard.js`,
   `scan-saved-versions.ts`, `inputs.lock.json` et la fixture `version-drift`, puis exigerait un redéploiement client pour que
   les pages sauvegardées ne soient pas signalées en dérive. Coût disproportionné pour un texte que rien ne rend. La phrase
-  juste est ici et dans `docs/03` ; la corriger dans les contrats se fera au prochain bump RÉEL de chacun (essai fait puis
-  annulé : les deux contrats sont revenus à l'octet, `git status` propre).
+  juste est ici et dans `docs/03` ; la corriger dans les contrats se fera au prochain bump RÉEL de chacun. Essai fait puis
+  annulé : avec les deux phrases corrigées, `npm run build` et `odoo:module:check` (23/23) passent — les miroirs du digest
+  (`inputs:check`, eval `version-drift`) n'ont PAS été lancés, donc leur verdict n'est pas mesuré ; les deux contrats sont
+  revenus à l'octet, `git status` propre.
 - **Manifeste non bumpé par un patch CSS** : consigné plus haut, rien à faire tant que l'observation tient (deux relevés).
