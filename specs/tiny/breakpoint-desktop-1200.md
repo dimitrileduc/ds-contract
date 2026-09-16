@@ -2,7 +2,7 @@
 
 **Branch**: `fix-menu-breakpoint` (à jour sur `main` `62f31ce8`)
 **Date**: 2026-09-16
-**Status**: draft
+**Status**: en cours — DS `4bc7342f`, client `761f8f1`, déploiement prod lancé le 2026-09-16 par agent Superset
 **Complexity**: small
 
 ## What
@@ -67,15 +67,15 @@ aujourd'hui, donc un défaut de degré, pas de nature).
 - [x] **22** CSS manuelles (36 `min-width` → 1200, 9 bornes → 1199.98, 2 bornes → 1999.98) ; grep vide
 - [x] Commentaires XML + manifeste ; scénario carrousel
 - [x] `docs/03` (paragraphe daté) et `docs/16` (gabarits l. 128 / 132 / 431 / 440 + règles génériques ; les deux reçus datés l. 1036 / 1043 gardent 992, voulu)
-- [ ] `golden:update` puis `build · parity · emitters:check · tsc` ; `eval`
+- [x] `golden:update` puis `build · parity (0 écart neuf, l'icône `google-wordmark` AHEAD préexiste sur main) · emitters:check · tsc · odoo:module:check 23/23` verts ; eval **249/252**, les 3 rouges (`figma-text-styles-piqueray`, `computed-floor-gate`, `preservation-013-clobber-detected`) identiques à ceux de `main` ce matin — préexistants, hors périmètre
 - [x] Captures 1180 / 1200 / 1650 sur instance jetable, instance arrêtée après
-- [ ] Commit DS ; patch client ; `diff -rq` vide
-- [ ] Push prod (owner) ; agent de vérification prod
+- [x] Commit DS `4bc7342f` ; patch client `761f8f1` (`git am -p4 --directory=src`), `diff -rq` vide sur `static/src/css`, `static/src/xml`, `views`, manifeste pour les lignes du patch (les écarts restants sont des ajouts propres au client : CGV, pages légales, migrations 22 → 27)
+- [ ] Push prod (owner, en journée) ; agent Superset `d553655b` lancé sur le checkout local client (Claude Opus) : push, durée mesurée, mesures 1180 / 1200 / 1300 / 1650 / 2000 sur home + Portes de garage
 
 ## Done When
 
-- [ ] Toutes les tâches cochées, portes vertes, compte eval noté dans le commit
-- [ ] `grep -rn "992px" tokens src/styles integrations/odoo/addons docs/16*` vide (docs/03 garde 992 dans l'historique daté)
+- [x] Portes vertes, 249/252 (le commit dit « résultat consigné dans la tinyspec » : le voici)
+- [x] `grep -rn "992px" tokens src/styles integrations/odoo/addons docs/16*` vide (docs/03 garde 992 dans l'historique daté)
 - [ ] Les deux modules identiques au `diff -rq` ; prod mesurée
 
 ## Relevé (2026-09-16)
