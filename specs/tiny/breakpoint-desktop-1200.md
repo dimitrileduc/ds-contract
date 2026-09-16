@@ -2,7 +2,7 @@
 
 **Branch**: `fix-menu-breakpoint` (à jour sur `main` `62f31ce8`)
 **Date**: 2026-09-16
-**Status**: en cours — DS `4bc7342f`, client `761f8f1`, déploiement prod lancé le 2026-09-16 par agent Superset
+**Status**: done — DS `4bc7342f`, client `761f8f1` déployé en prod le 2026-09-16 à 13:28 (agent Superset, mesuré au navigateur)
 **Complexity**: small
 
 ## What
@@ -70,13 +70,13 @@ aujourd'hui, donc un défaut de degré, pas de nature).
 - [x] `golden:update` puis `build · parity (0 écart neuf, l'icône `google-wordmark` AHEAD préexiste sur main) · emitters:check · tsc · odoo:module:check 23/23` verts ; eval **249/252**, les 3 rouges (`figma-text-styles-piqueray`, `computed-floor-gate`, `preservation-013-clobber-detected`) identiques à ceux de `main` ce matin — préexistants, hors périmètre
 - [x] Captures 1180 / 1200 / 1650 sur instance jetable, instance arrêtée après
 - [x] Commit DS `4bc7342f` ; patch client `761f8f1` (`git am -p4 --directory=src`), `diff -rq` vide sur `static/src/css`, `static/src/xml`, `views`, manifeste pour les lignes du patch (les écarts restants sont des ajouts propres au client : CGV, pages légales, migrations 22 → 27)
-- [ ] Push prod (owner, en journée) ; agent Superset `d553655b` lancé sur le checkout local client (Claude Opus) : push, durée mesurée, mesures 1180 / 1200 / 1300 / 1650 / 2000 sur home + Portes de garage
+- [x] Push prod (décision owner, en journée) par l'agent Superset `d553655b` (Claude Opus, checkout local client) : push unique à **13:28:24** après rebase sur `10888cb` (header 19.0.1.28.0, poussé entre-temps depuis l'autre workspace), bundle neuf servi à **t = 16 s**, HTTP 200, aucun 503 vu. Mesuré sur `/` et `/portes-de-garage` : 1180 burger + nav absente ; 1200 / 1300 nav sur une ligne (6 entrées à 16 px), pas de défilement horizontal ; 1650 CTA SAV 279 ; 2000 padding 89. Contre-mesure de l'orchestrateur à 1100 / 1180 / 1200 / 1300 : identique.
 
 ## Done When
 
 - [x] Portes vertes, 249/252 (le commit dit « résultat consigné dans la tinyspec » : le voici)
 - [x] `grep -rn "992px" tokens src/styles integrations/odoo/addons docs/16*` vide (docs/03 garde 992 dans l'historique daté)
-- [ ] Les deux modules identiques au `diff -rq` ; prod mesurée
+- [x] Les deux modules identiques au `diff -rq` ; prod mesurée
 
 ## Relevé (2026-09-16)
 
@@ -96,3 +96,8 @@ feuille par feuille). Captures 1180 (burger, hero Tablette) et 1200 (nav sur une
 Restes nommés : `contracts/formulaire.contract.json` décrit encore les paliers « 768 / 992 / 1600 » dans le texte de la prop
 `presentation` (recopié dans `Formulaire.tsx` généré) — une description de contrat, donc un bump et ses cinq miroirs Odoo :
 hors de ce tiny. Les images de colonne unique (`photo-sav`, `carte-reassurance`, 738 px) restent à retailler pour 1103.
+
+**Reste nommé par l'agent prod** : le commit ne bumpe pas la version du manifeste `piqueray_ds` ; le module a été mis à jour
+parce que le commit header `10888cb` la bumpait dans le même déploiement. Un futur patch CSS qui partirait SEUL doit vérifier
+qu'Odoo.sh régénère bien le bundle sans bump (ce matin, Wide 2000 est parti seul et le CSS neuf a été servi en 47 s : le
+bundle d'assets ne dépend pas de la version du module, mais ce n'est mesuré que deux fois).
