@@ -5,7 +5,7 @@
  * sur l'axe `presentation`), réécrites en @media sur les breakpoints des tokens :
  *   Mobile   = base (:root, components.pqr.css — mobile-first)
  *   Tablette = @media (min-width: 768px)   ← {breakpoint.tablette}
- *   Desktop  = @media (min-width: 992px)   ← {breakpoint.desktop}
+ *   Desktop  = @media (min-width: 1200px)   ← {breakpoint.desktop}
  *   Wide     = @media (min-width: 2000px)  ← {breakpoint.wide}
  * La typographie n'est PAS ici : tokens.pqr.css porte déjà ses blocs @media
  * (typography/h1 = 32/32/40/54). Ici : structure, espacements, hauteur.
@@ -44,7 +44,7 @@
 /* Mobile + Tablette : le titre ne s'étire pas verticalement (canvas : HUG height,
  * centré par la racine) — `grow` n'a pas de canal par mode dans le contrat ;
  * et le CTA épinglé en bas, pleine largeur dans le padding. */
-@media (max-width: 991.98px) {
+@media (max-width: 1199.98px) {
   .s_pqr_hero_video.hero-video > .hero-video__Text {
     flex: 0 0 auto;
   }
@@ -66,18 +66,18 @@
     padding-inline: var(--pqr-space-48);
   }
 }
-/* Tablette seule : les insets du CTA épinglé suivent le padding 48. BORNÉ à 991.98 —
+/* Tablette seule : les insets du CTA épinglé suivent le padding 48. BORNÉ à 1199.98 —
  * sans la borne, `left: 48px` restait actif en Desktop/Wide sur un bouton
  * `position: relative` et le décalait de 48 px vers la droite (mesuré 2026-09-02). */
-@media (min-width: 768px) and (max-width: 991.98px) {
+@media (min-width: 768px) and (max-width: 1199.98px) {
   .s_pqr_hero_video.hero-video > .button {
     left: var(--pqr-space-48);
     right: var(--pqr-space-48);
   }
 }
 
-/* Desktop ≥ 992 : ligne bas-alignée, padding 56 / 48, gap 10, hauteur 720. */
-@media (min-width: 992px) {
+/* Desktop ≥ 1200 : ligne bas-alignée, padding 56 / 48, gap 10, hauteur 720. */
+@media (min-width: 1200px) {
   .s_pqr_hero_video.hero-video {
     flex-direction: row;
     align-items: flex-end;

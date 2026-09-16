@@ -5,8 +5,8 @@
  * du contrat (tokensByProp / layoutByProp / visibleWhen sur `presentation`) réécrites en
  * @media, même forme que responsive/header.pqr.css :
  *   Mobile   = base (components.pqr.css, mobile-first)
- *   Tablette = @media (min-width: 768px) and (max-width: 991.98px)
- *   ≥ 992    = le menu n'existe pas (la nav est dans la barre)
+ *   Tablette = @media (min-width: 768px) and (max-width: 1199.98px)
+ *   ≥ 1200    = le menu n'existe pas (la nav est dans la barre)
  *
  * Mécanisme d'ouverture : l'offcanvas Bootstrap du noyau Odoo 19 (celui de son header
  * mobile natif, que notre shell avait retiré). Il porte tout seul : ouverture au burger
@@ -160,7 +160,7 @@ body:has(#pqr_menu_mobile.show) .offcanvas-backdrop.show {
 /* Tablette 768–991 : tiroir 420 ancré à droite, glissement (transform de Bootstrap).
  * Les règles `.menu-mobile--presentation-tablette` de components.pqr.css sont recopiées
  * ici (Odoo ne pose jamais la classe de présentation). */
-@media (min-width: 768px) and (max-width: 991.98px) {
+@media (min-width: 768px) and (max-width: 1199.98px) {
   .menu-mobile.offcanvas.offcanvas-end {
     --bs-offcanvas-width: var(--pqr-size-menu-mobile-tiroir);
     width: var(--pqr-size-menu-mobile-tiroir);
@@ -205,8 +205,8 @@ body:has(#pqr_menu_mobile.show) .offcanvas-backdrop.show {
   }
 }
 
-/* ≥ 992 : le menu n'existe pas. */
-@media (min-width: 992px) {
+/* ≥ 1200 : le menu n'existe pas. */
+@media (min-width: 1200px) {
   .menu-mobile.offcanvas,
   .menu-mobile.offcanvas.show {
     display: none;

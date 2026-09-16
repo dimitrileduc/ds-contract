@@ -6,7 +6,7 @@
  * les breakpoints des jetons :
  *   Mobile   = base (components.pqr.css — mobile-first, classe `.categories-principales`)
  *   Tablette = @media (min-width: 768px)   ← {breakpoint.tablette}
- *   Desktop  = @media (min-width: 992px)   ← {breakpoint.desktop}
+ *   Desktop  = @media (min-width: 1200px)   ← {breakpoint.desktop}
  *   Wide     = @media (min-width: 2000px)  ← {breakpoint.wide}
  *
  * Écrit à la main depuis le contrat, jamais généré (décision owner 2026-09-02).
@@ -45,8 +45,8 @@
   }
 }
 
-/* Desktop ≥ 992 : ligne, écart 64, marges 56 ; deux cartes égales, hauteur = 16/9. */
-@media (min-width: 992px) {
+/* Desktop ≥ 1200 : ligne, écart 64, marges 56 ; deux cartes égales, hauteur = 16/9. */
+@media (min-width: 1200px) {
   .s_pqr_categories_principales.categories-principales {
     flex-direction: row;
     padding-inline: var(--pqr-space-56);

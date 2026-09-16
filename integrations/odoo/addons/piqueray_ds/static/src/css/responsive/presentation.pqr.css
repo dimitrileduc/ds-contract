@@ -3,7 +3,7 @@
  * Le CTA mobile/tablette est full-width et reprend sa taille intrinsèque dès
  * Desktop : fait code-only nommé dans contracts/presentation.contract.json,
  * car le schéma ne porte pas de style par mode sur une part component.
- * 2026-09-09 : plus de padding-block 16 sous 992 — le cadre dessiné qui le
+ * 2026-09-09 : plus de padding-block 16 sous 1200 — le cadre dessiné qui le
  * portait est remplacé à la source par l'instance link (padding 4 du style). */
 
 /* Base = Mobile. components.pqr.css porte déjà la colonne, les tokens de
@@ -20,8 +20,8 @@
   }
 }
 
-/* Desktop ≥ 992 : deux colonnes, padding 56, wrapper à 24 et CTA Link compact. */
-@media (min-width: 992px) {
+/* Desktop ≥ 1200 : deux colonnes, padding 56, wrapper à 24 et CTA Link compact. */
+@media (min-width: 1200px) {
   .s_pqr_presentation.presentation {
     flex-direction: row;
     align-items: flex-start;

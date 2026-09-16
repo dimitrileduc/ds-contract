@@ -6,7 +6,7 @@
  * @media sur les breakpoints des tokens :
  *   Mobile   = base (components.pqr.css — mobile-first, classe `.hero`)
  *   Tablette = @media (min-width: 768px)   ← {breakpoint.tablette}
- *   Desktop  = @media (min-width: 992px)   ← {breakpoint.desktop}
+ *   Desktop  = @media (min-width: 1200px)   ← {breakpoint.desktop}
  *   Wide     = @media (min-width: 2000px)  ← {breakpoint.wide}
  * Chaque bloc recopie les déclarations que components.pqr.css émet pour la classe
  * `.hero--presentation-<mode>` (qu'aucun QWeb ne pose) — même source, même vocabulaire.
@@ -34,12 +34,12 @@
   min-height: var(--pqr-size-hero-root);
 }
 
-/* Mobile + Tablette (< 992) : CTA épinglé en pied, pleine largeur dans la gouttière.
+/* Mobile + Tablette (< 1200) : CTA épinglé en pied, pleine largeur dans la gouttière.
  * Fait code-only (contrat : part instance sans canal par mode). Le cadre de référence est
  * `.hero__blocTexte` (position: relative, z-index 2, étiré sur toute la boîte). BORNÉ à
- * 991.98 — sans borne, `left: 24px` resterait actif sur un bouton dans le flux
+ * 1199.98 — sans borne, `left: 24px` resterait actif sur un bouton dans le flux
  * (le hero vidéo a perdu une heure sur ce point, 2026-09-02). */
-@media (max-width: 991.98px) {
+@media (max-width: 1199.98px) {
   /* SECOND fait code-only : colGauche est HUG en hauteur sur le canevas (216 / 128 px, centré
    * par Titres), mais le contrat porte `grow: true` (nécessaire en rangée Desktop/Wide, où
    * la colonne absorbe la largeur restante) et `grow` n'a pas de canal par mode
@@ -69,18 +69,18 @@
   }
 }
 /* Tablette seule : les insets du CTA épinglé suivent la gouttière 48. Borné. */
-@media (min-width: 768px) and (max-width: 991.98px) {
+@media (min-width: 768px) and (max-width: 1199.98px) {
   .s_pqr_hero.hero .hero__Bouton {
     left: var(--pqr-space-48);
     right: var(--pqr-space-48);
   }
 }
 
-/* Desktop ≥ 992 : bloc texte en bas (racine align end), Titres en RANGÉE bas-alignée,
+/* Desktop ≥ 1200 : bloc texte en bas (racine align end), Titres en RANGÉE bas-alignée,
  * padding 96 haut / 48 bas, gouttière 56, gap 32, texte à gauche, voile de navigation
  * du mode Desktop (literalsByProp). Le CTA revient dans le flux par la borne du bloc
  * précédent (HUG, à droite de la rangée). */
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .s_pqr_hero.hero {
     align-items: flex-end;
   }
@@ -115,7 +115,7 @@
 }
 
 /* Wide ≥ 2000 : gouttière 89 (canevas : 1550 de contenu sur 1728). Le voile de navigation
- * Wide du contrat est IDENTIQUE à celui de Desktop : la règle ≥ 992 reste vraie, rien à
+ * Wide du contrat est IDENTIQUE à celui de Desktop : la règle ≥ 1200 reste vraie, rien à
  * recopier. */
 @media (min-width: 2000px) {
   .s_pqr_hero.hero .hero__Titres {

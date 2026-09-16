@@ -239,7 +239,7 @@
   --pqr-border-width-1: 1px;
   --pqr-border-width-2: 2px;
   --pqr-breakpoint-tablette: 768px;
-  --pqr-breakpoint-desktop: 992px;
+  --pqr-breakpoint-desktop: 1200px;
   --pqr-breakpoint-wide: 2000px;
   --pqr-decoration-etat-default-survol: none;
   --pqr-decoration-etat-orange-survol: none;
@@ -480,8 +480,8 @@
   }
 }
 
-/* viewport mode "desktop" — from {breakpoint.desktop} = 992px */
-@media (min-width: 992px) {
+/* viewport mode "desktop" — from {breakpoint.desktop} = 1200px */
+@media (min-width: 1200px) {
   :root {
     --pqr-typography-h1-size: var(--pqr-font-size-40);
     --pqr-typography-h1-line-height: var(--pqr-font-line-height-50);

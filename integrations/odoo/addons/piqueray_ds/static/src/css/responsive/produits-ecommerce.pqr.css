@@ -6,7 +6,7 @@
  * @media sur les breakpoints des jetons :
  *   Mobile   = base (components.pqr.css — mobile-first, classe `.produits-ecommerce`)
  *   Tablette = @media (min-width: 768px)   ← breakpoint.tablette
- *   Desktop  = @media (min-width: 992px)   ← breakpoint.desktop
+ *   Desktop  = @media (min-width: 1200px)   ← breakpoint.desktop
  *   Wide     = @media (min-width: 2000px)  ← breakpoint.wide
  *
  * Écrit à la main depuis le contrat, jamais généré (décision owner 2026-09-02).
@@ -16,7 +16,7 @@
  * JAMAIS ces classes. Une première version ne recopiait que les bascules
  * d'affichage en supposant que les marges vivaient ailleurs — mesuré le
  * 2026-09-04, la section rendait ses marges mobiles (24) aux quatre largeurs et
- * gardait son en-tête en colonne au-dessus de 992. Rien n'est « déjà là ».
+ * gardait son en-tête en colonne au-dessus de 1200. Rien n'est « déjà là ».
  *
  * Le carrousel DÉFILE (vague 034, 2026-09-07) : le cadre est un conteneur
  * `overflow-x: auto` — ce fait-là est porté par le CONTRAT 2.2.0 (canal declared,
@@ -119,7 +119,7 @@
   scroll-snap-align: end;
 }
 /* ODOO-034-PRODUITS-CARROUSEL-SNAP END */
-/* Contrôles masqués sous 992 (contrat : stylesWhen display none, mobile + tablette). */
+/* Contrôles masqués sous 1200 (contrat : stylesWhen display none, mobile + tablette). */
 .s_pqr_produits_ecommerce .produits-ecommerce__controles {
   display: none;
 }
@@ -129,7 +129,7 @@
 .s_pqr_produits_ecommerce .produits-ecommerce__Bouton {
   display: none;
 }
-/* Le bouton de pied prend toute la largeur sous 992 (canvas : 342 puis 738). */
+/* Le bouton de pied prend toute la largeur sous 1200 (canvas : 342 puis 738). */
 .s_pqr_produits_ecommerce .produits-ecommerce__boutonConteneur .button {
   width: 100%;
   justify-content: center;
@@ -149,9 +149,9 @@
   }
 }
 
-/* ---- Desktop ≥ 992 -------------------------------------------------------- */
+/* ---- Desktop ≥ 1200 -------------------------------------------------------- */
 
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .s_pqr_produits_ecommerce.produits-ecommerce {
     gap: var(--pqr-space-48);
   }

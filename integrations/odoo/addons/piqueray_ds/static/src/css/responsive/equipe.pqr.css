@@ -6,7 +6,7 @@
  * réécrites en @media sur les seuils des jetons de rupture :
  *   Mobile   = base (components.pqr.css, classe `.equipe`)
  *   Tablette = @media (min-width: 768px)   ← {breakpoint.tablette}
- *   Desktop  = @media (min-width: 992px)   ← {breakpoint.desktop}
+ *   Desktop  = @media (min-width: 1200px)   ← {breakpoint.desktop}
  *   Wide     = @media (min-width: 2000px)  ← {breakpoint.wide}
  *
  * POURQUOI CETTE FEUILLE EXISTE — le seul fait code-only de cette section, et il n'a
@@ -76,10 +76,10 @@
   }
 }
 
-/* Desktop ≥ 992 : gouttière 56, la grille passe de 3 à 4 colonnes (2.1.0, 2026-09-09 ;
+/* Desktop ≥ 1200 : gouttière 56, la grille passe de 3 à 4 colonnes (2.1.0, 2026-09-09 ;
  * en 2.0.0 le compte restait à 3 et les portraits rendaient trop grands). 16 cartes
  * → 4 rangées pleines. */
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .s_pqr_equipe.equipe {
     padding-inline: var(--pqr-space-56);
   }

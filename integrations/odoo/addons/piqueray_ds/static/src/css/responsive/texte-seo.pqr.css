@@ -6,7 +6,7 @@
  * des tokens :
  *   Mobile   = base (components.pqr.css — mobile-first, classe `.texte-seo`)
  *   Tablette = @media (min-width: 768px)   ← {breakpoint.tablette}
- *   Desktop  = @media (min-width: 992px)   ← {breakpoint.desktop}
+ *   Desktop  = @media (min-width: 1200px)   ← {breakpoint.desktop}
  *   Wide     = @media (min-width: 2000px)  ← {breakpoint.wide}
  * Chaque bloc recopie les déclarations que components.pqr.css émet pour la classe
  * `.texte-seo--presentation-<mode>` (qu'aucun QWeb ne pose) — même source, même vocabulaire.
@@ -34,8 +34,8 @@
   }
 }
 
-/* Desktop ≥ 992 : padding-inline 56 (canvas : 1088 sur 1200). */
-@media (min-width: 992px) {
+/* Desktop ≥ 1200 : padding-inline 56 (canvas : 1088 sur 1200). */
+@media (min-width: 1200px) {
   .s_pqr_texte_seo.texte-seo {
     padding-inline: var(--pqr-space-56);
   }

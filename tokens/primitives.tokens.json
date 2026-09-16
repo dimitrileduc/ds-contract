@@ -1093,8 +1093,8 @@
       "$description": "Tablette mode starts here (Figma witness 834)."
     },
     "desktop": {
-      "$value": "992px",
-      "$description": "Desktop mode starts here (Figma witness 1200)."
+      "$value": "1200px",
+      "$description": "Desktop mode starts here (Figma witness 1200). RELEVE (owner 2026-09-16): 992 -> 1200. Cause mesuree : le master Header Desktop (6 entrees, nav 870 px) ne tient qu'a partir de 1146 px, et le site repliait la nav sur 2-3 lignes entre 992 et 1140 ; le seuil affichait un dessin fait pour 1200 des 992. 1200 est le palier xl de Bootstrap 5.3. Familles : aucun portable ne rend entre 992 et 1199 en reglage d'usine (MacBook 1280-1728, PC 1280/1366/1536) ; les iPad en paysage (1133-1194) recoivent la Tablette (burger + tiroir tactile). Seuil pose ENTRE deux familles, comme wide 2000."
     },
     "wide": {
       "$value": "2000px",

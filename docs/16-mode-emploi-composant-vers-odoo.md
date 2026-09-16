@@ -66,7 +66,7 @@ La PARTIE B (plus bas) est l'historique daté : les leçons y sont, la PARTIE A 
    `.voile.width.*`, `.trigger.width`) sont des TÉMOINS, pas des jetons → supprime-les** ; la racine porte
    `layout.width: "fill"` + `referenceWidth: 1728` (ou 1550 pour une molécule posée dans la gouttière).
 3. **Typographie hiérarchisée sur le DS, pas de variable custom.** Rôles responsive existants : `typography.h1.*`,
-   `h2.*`, `h4.*`, `body.*` (size / line-height ; `body.weight` varie Regular→Medium à 992), `card-desc.*`,
+   `h2.*`, `h4.*`, `body.*` (size / line-height ; `body.weight` varie Regular→Medium à 1200), `card-desc.*`,
    `overline.*`, `button.size`. L'extraction reconnaît H1/H2/H4 (styles avec marqueur) mais **pas un texte lié aux
    variables sans style** (body) : elle minte `imported.<slug>.<part>.font-size.<mode>` → tu renommes à la main vers
    `{typography.body.size}` / `{typography.body.line-height}` et une graisse (`{font.weight.regular|bold}` fixe, ou
@@ -74,7 +74,7 @@ La PARTIE B (plus bas) est l'historique daté : les leçons y sont, la PARTIE A 
 4. **Texte riche** (gras ou saut de ligne) : prop `rich-text`, `content.marks.strong` porté, liaison Figma TEXT si le set
    expose la propriété, sinon `NONE`. Un texte avec saut de ligne déclare `white-space: pre-line`.
 5. **Ce qu'une part instance (`component`) ne peut PAS porter** — refusé par le validateur : `layoutByProp`,
-   `tokensByProp`, `literalsByProp`, `stylesWhen`, `declared`. Bouton pleine largeur sous 992, icône par mode, ordre de
+   `tokensByProp`, `literalsByProp`, `stylesWhen`, `declared`. Bouton pleine largeur sous 1200, icône par mode, ordre de
    peinture : **fait code-only** dans ton CSS Odoo, nommé dans la `description` de la part ET au journal.
 6. **Dégradés et voiles** : littéraux gouvernés (`background-image` / `background-color` sur une part absolue `inset 0`),
    chaque valeur inscrite dans `contracts/named-literals.registry.json` (pointeur JSON exact, provenance, date) sinon
@@ -125,11 +125,11 @@ La PARTIE B (plus bas) est l'historique daté : les leçons y sont, la PARTIE A 
   ```
   base = Mobile (déjà dans components.pqr.css)
   @media (min-width: 768px)  { … Tablette … }
-  @media (min-width: 992px)  { … Desktop … }
+  @media (min-width: 1200px)  { … Desktop … }
   @media (min-width: 2000px) { … Wide … }
   ```
   Vocabulaire `var(--pqr-…)` uniquement. Chaque fait code-only commenté (pourquoi le contrat ne peut pas le dire).
-  Un bloc borné `(min-width: 768px) and (max-width: 991.98px)` pour ce qui ne vit qu'en tablette. Jamais les classes
+  Un bloc borné `(min-width: 768px) and (max-width: 1199.98px)` pour ce qui ne vit qu'en tablette. Jamais les classes
   `ptN/pbN` de l'éditeur (`!important`). Ajoute la feuille au bundle dans `__manifest__.py` après les autres
   `responsive/*.pqr.css`. Pas de `s_pqr_bleed`, pas de container : le bloc est pleine largeur, la gouttière est dans le contrat.
 
@@ -278,7 +278,7 @@ Jamais `npm run eval` (orchestrateur).
   du même nom (l'ancien du DS, le nouveau 031) sont un piège connu.
 - Le composeur (`compose_page.py`) écrit `arch_db` dans TOUTES les langues et rend les lignes d'accordéon par le gabarit
   QWeb : si « j'ai recomposé, rien ne change à l'écran », vérifie d'abord que `-u` a bien eu ses identifiants.
-- Le bouton en pied sous 992, le `flex: 0 0 auto` d'une colonne, la hauteur → `min-height` : trois lacunes connues du
+- Le bouton en pied sous 1200, le `flex: 0 0 auto` d'une colonne, la hauteur → `min-height` : trois lacunes connues du
   contrat/émetteur, à porter en CSS et à nommer, pas à « corriger » ailleurs.
 - **Poser une graisse sur un libellé lié à un style de texte le DÉTACHE de ce style** — donc de la liaison
   `fontSize → typography/<role>/size` qui le rend responsive, et rien ne le signale. Dans une INSTANCE, la surcharge
@@ -428,7 +428,7 @@ Dans `.page-parity/vague-031/` (dossier de travail, ignoré par git) :
   ```
   base = Mobile (déjà dans components.pqr.css)
   @media (min-width: 768px)  { … Tablette … }
-  @media (min-width: 992px)  { … Desktop … }
+  @media (min-width: 1200px)  { … Desktop … }
   @media (min-width: 2000px) { … Wide … }
   ```
   Chaque bloc recopie les déclarations que `components.pqr.css` émet pour la classe
@@ -437,7 +437,7 @@ Dans `.page-parity/vague-031/` (dossier de travail, ignoré par git) :
 - `height` du contrat → `min-height` (Odoo force `height:auto` sous 768).
 - Les faits code-only (CTA épinglé, icône masquée, ordre de peinture) : dans ce fichier, chacun avec
   un commentaire qui dit pourquoi le contrat ne peut pas le dire.
-- **Un bloc `@media` borné** (`(min-width: 768px) and (max-width: 991.98px)`) pour tout ce qui ne doit
+- **Un bloc `@media` borné** (`(min-width: 768px) and (max-width: 1199.98px)`) pour tout ce qui ne doit
   vivre qu'en tablette — le hero a perdu une heure sur un `left: 48px` non borné.
 - Ne t'appuie jamais sur les classes de padding de l'éditeur (`pt64`) : elles sont en `!important`.
 
@@ -605,7 +605,7 @@ Ces deux derniers sont visibles par le rédacteur : à corriger dans la prochain
    Cause de fond : `check-authoring.ts` vérifie la couverture des verdicts mais ne lit jamais `authoring.xml`
    — aucune porte ne confronte le verdict déclaré à ce que le panneau propose réellement.
 5. **Le compte du canal manquant : dix.** Dix faits « code-only » de cette vague ont une seule cause — une
-   part instance ne porte aucun canal par mode. Cinq sont la même phrase (le CTA pleine largeur sous 992).
+   part instance ne porte aucun canal par mode. Cinq sont la même phrase (le CTA pleine largeur sous 1200).
    Deux relèvent d'un canal de props par mode, envisagé puis abandonné le 2026-08-20 au motif qu'il ne
    servait qu'une variante morte : six composants le réclament maintenant. Un manque inscrit dans une
    recette cesse d'être un manque et devient une politique — celle-ci a été adoptée sans que le compte
@@ -846,7 +846,7 @@ et il a quand même payé quatre pièges qui valent pour tous les autres.
   modes qui gardent l'ancienne valeur. **Corollaire Odoo, facile à oublier tant que les quatre modes sont
   identiques** : `components.pqr.css` émet `.<bloc>--presentation-desktop …`, **qu'aucun QWeb ne pose** —
   donc dès que la base diverge, la zone manuelle `responsive/<bloc>.pqr.css` doit recopier la règle dans
-  son `@media (min-width: 992px)`, sinon le desktop hérite silencieusement de la valeur mobile.
+  son `@media (min-width: 1200px)`, sinon le desktop hérite silencieusement de la valeur mobile.
 - **`figma.variables.setBoundVariableForPaint` ne mute pas le paint : il en retourne un nouveau.**
   Écrire `figma.variables.setBoundVariableForPaint(s, 'color', v); node.fills = [s, …]` pose la bonne
   couleur avec `boundVariables` VIDE — la peinture cesse de chevaucher le jeton et rien ne le dit.

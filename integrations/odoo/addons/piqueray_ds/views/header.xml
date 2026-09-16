@@ -141,7 +141,7 @@
         </div>
         <!-- Burger (ds.header 3.0.0, Mobile/Tablette) : 44×44, trois traits — boîte et traits
              par la CSS du combo (contrat), visibilité par responsive/header.pqr.css (masqué
-             ≥ 992). Déclencheur de l'offcanvas `#pqr_menu_mobile` (ds.menu-mobile, 2026-09-04) :
+             ≥ 1200). Déclencheur de l'offcanvas `#pqr_menu_mobile` (ds.menu-mobile, 2026-09-04) :
              Bootstrap tient aria-expanded, Échap, le focus et le backdrop. -->
         <button type="button" class="header__MenuBurger" data-pqr-part="menu-burger" aria-label="Menu" aria-expanded="false" data-bs-toggle="offcanvas" data-bs-target="#pqr_menu_mobile" aria-controls="pqr_menu_mobile">
           <span class="header__trait" data-pqr-part="menu-burger-trait"/>

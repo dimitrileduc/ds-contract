@@ -14,7 +14,7 @@
   .formulaire__rangIdentite, .formulaire__rangContact { flex-direction: row; gap: var(--pqr-space-16); }
 }
 
-@media (min-width: 992px) { /* Desktop */
+@media (min-width: 1200px) { /* Desktop */
   .formulaire { flex-direction: row; align-items: center; padding-inline: var(--pqr-space-56); gap: var(--pqr-space-32); }
   /* Motif ds.coordonnees 3.0.0 : le panneau est FIXE par écran (size.formulaire.panneau),
    * la colonne d arguments grandit à côté. `flex: 0 0 auto` sur une colonne est une

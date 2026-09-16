@@ -5,7 +5,7 @@
  * les retranscrit en @media, avec le MÊME vocabulaire de variables, plus les quelques faits
  * que le contrat ne sait pas dire.
  *
- * Seuils = jetons `breakpoint.*` : 768 (tablette), 992 (bureau), 2000 (grand écran).
+ * Seuils = jetons `breakpoint.*` : 768 (tablette), 1200 (bureau), 2000 (grand écran).
  */
 
 /* ---------- base = Mobile ------------------------------------------------- */
@@ -19,7 +19,7 @@
   flex-direction: column;
 }
 
-/* Le qualificatif et le séparateur ne sont pas dessinés sous 992 : ils restent dans le DOM
+/* Le qualificatif et le séparateur ne sont pas dessinés sous 1200 : ils restent dans le DOM
  * — un bloc Odoo posé est du HTML figé, on ne re-parente jamais entre largeurs — et sont
  * masqués ici. FAIT CODE-ONLY : le contrat ne porte qu'une condition de présence par part,
  * et elle est réservée à une prop du rédacteur, pas à l'écran. */
@@ -28,18 +28,18 @@
   display: none;
 }
 
-/* L'en-tête est aligné à GAUCHE sous 992 px et CENTRÉ au-delà — relevé sur les quatre variantes.
+/* L'en-tête est aligné à GAUCHE sous 1200 px et CENTRÉ au-delà — relevé sur les quatre variantes.
  * Le canal `declared` du contrat ne varie pas par mode : FAIT CODE-ONLY. */
 .s_pqr_google_reviews_section .google-reviews__SectionHeader { align-items: flex-start; }
 .s_pqr_google_reviews_section .google-reviews__Accroche,
 .s_pqr_google_reviews_section .google-reviews__Titre { text-align: left; }
 
 /* Le libellé du CTA change de texte ET d'action selon l'écran : « Voir tous les avis » sous
- * 992 px, « Écrire un avis » au-delà. Les deux sont dans le DOM, un seul s'affiche.
+ * 1200 px, « Écrire un avis » au-delà. Les deux sont dans le DOM, un seul s'affiche.
  * Décision owner du 2026-09-03 en attente sur l'action ; le dessin fait foi en attendant. */
 .s_pqr_google_reviews_section .google-reviews__libelle--large { display: none; }
 
-/* Le mot « Google » du bloc résumé est dessiné à 50,26 × 17 sous 992 px et à 70,96 × 24 au-delà.
+/* Le mot « Google » du bloc résumé est dessiné à 50,26 × 17 sous 1200 px et à 70,96 × 24 au-delà.
  * L'image SVG est unique et porte la grande taille : on la contraint ici. FAIT CODE-ONLY —
  * une part instance ne porte aucun canal par mode. */
 .s_pqr_google_reviews_section .google-reviews__logoGoogle,
@@ -63,7 +63,7 @@
 }
 
 /* ---------- Bureau -------------------------------------------------------- */
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .s_pqr_google_reviews_section.google-reviews {
     padding-inline: var(--pqr-space-56);
     gap: var(--pqr-space-15);

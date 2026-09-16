@@ -9,7 +9,7 @@
  *     sur le code 2.1.0 ; `scrollWidth > clientWidth` et `scrollLeft = …` sont
  *     vrais même en hidden et ne prouvent donc RIEN) ;
  *   · les boutons Précédent/Suivant déplacent la piste d'UNE carte (largeur de
- *     carte + écart calculé, jamais un nombre en dur), sont masqués sous 992 et
+ *     carte + écart calculé, jamais un nombre en dur), sont masqués sous 1200 et
  *     portent `aria-disabled` aux deux bouts ;
  *   · l'ARIA de carrousel (région nommée, cartes nommées « Titre, prix — produit
  *     n sur N » SANS role — elles restent des liens, piste focalisable pour Safari)
@@ -57,7 +57,7 @@ const PREV = '[data-pqr-part="carousel-previous"]';
 const NEXT = '[data-pqr-part="carousel-next"]';
 const HARNESS_PATH = '/piqueray-harness/produits-ecommerce';
 const MODULE = '@piqueray_ds/js/produits_ecommerce_carrousel_interaction';
-/** Les quatre étages du contrat : Mobile (base), Tablette ≥768, Desktop ≥992, Wide ≥1400. */
+/** Les quatre étages du contrat : Mobile (base), Tablette ≥768, Desktop ≥1200, Wide ≥2000. */
 const LARGEURS = [390, 768, 1200, 1728] as const;
 const PHASE = process.env.PQR_PHASE ?? 'run';
 const PROOFS_034 = path.join(REPO, 'specs', 'tiny', 'proofs', 'vague-034-carrousel-produits', PHASE);
@@ -146,7 +146,7 @@ async function mesurerVisiteur(receipt: Recueil, { browser, env }: Instance): Pr
   try {
     for (const largeur of LARGEURS) {
       const page = await ouvrirPage(publique.context, env, largeur);
-      const desktop = largeur >= 992;
+      const desktop = largeur >= 1200;
       const r = await relever(page, largeur);
       r.boutons.prevVisible = await visibleCount(page, `${ROOT} ${PREV}`);
       r.boutons.nextVisible = await visibleCount(page, `${ROOT} ${NEXT}`);
@@ -199,9 +199,9 @@ async function mesurerVisiteur(receipt: Recueil, { browser, env }: Instance): Pr
       }
 
       if (!desktop) {
-        receipt.constateSi(`${tag} contrôles masqués sous 992`, r.boutons.prevVisible === 0 && r.boutons.nextVisible === 0, '0 visible', `${r.boutons.prevVisible + r.boutons.nextVisible} visible(s)`);
+        receipt.constateSi(`${tag} contrôles masqués sous 1200`, r.boutons.prevVisible === 0 && r.boutons.nextVisible === 0, '0 visible', `${r.boutons.prevVisible + r.boutons.nextVisible} visible(s)`);
       } else {
-        receipt.constateSi(`${tag} contrôles visibles dès 992`, r.boutons.prevVisible === 1 && r.boutons.nextVisible === 1, '2 visibles', `${r.boutons.prevVisible + r.boutons.nextVisible} visible(s)`);
+        receipt.constateSi(`${tag} contrôles visibles dès 1200`, r.boutons.prevVisible === 1 && r.boutons.nextVisible === 1, '2 visibles', `${r.boutons.prevVisible + r.boutons.nextVisible} visible(s)`);
         receipt.constateSi(`${tag} au début, Précédent est aria-disabled et Suivant ne l'est pas`, r.boutons.prevAriaDisabled === 'true' && r.boutons.nextAriaDisabled !== 'true', 'prev=true · next≠true', `prev=${r.boutons.prevAriaDisabled} · next=${r.boutons.nextAriaDisabled}`);
 
         await page.locator(`${ROOT} ${NEXT}`).click();

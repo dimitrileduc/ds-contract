@@ -231,7 +231,7 @@
   --border-width-1: 1px;
   --border-width-2: 2px;
   --breakpoint-tablette: 768px;
-  --breakpoint-desktop: 992px;
+  --breakpoint-desktop: 1200px;
   --breakpoint-wide: 2000px;
   --decoration-etat-default-survol: none;
   --decoration-etat-orange-survol: none;
@@ -472,8 +472,8 @@
   }
 }
 
-/* viewport mode "desktop" — from {breakpoint.desktop} = 992px */
-@media (min-width: 992px) {
+/* viewport mode "desktop" — from {breakpoint.desktop} = 1200px */
+@media (min-width: 1200px) {
   :root {
     --typography-h1-size: var(--font-size-40);
     --typography-h1-line-height: var(--font-line-height-50);

@@ -6,7 +6,7 @@
  * des tokens — même forme que responsive.pqr.css (pilote hero) :
  *   Mobile   = base (components.pqr.css, mobile-first)
  *   Tablette = @media (min-width: 768px)   ← {breakpoint.tablette}
- *   Desktop  = @media (min-width: 992px)   ← {breakpoint.desktop}
+ *   Desktop  = @media (min-width: 1200px)   ← {breakpoint.desktop}
  *   Wide     = @media (min-width: 2000px)  ← {breakpoint.wide}
  * Chaque bloc recopie les déclarations que components.pqr.css émet pour la
  * classe `.header--presentation-<mode>` (Odoo ne pose jamais cette classe).
@@ -49,9 +49,9 @@
   }
 }
 
-/* Desktop ≥ 992 : padding 26 / 48, nav visible, burger absent.
+/* Desktop ≥ 1200 : padding 26 / 48, nav visible, burger absent.
  * Écart de la nav 24 (contrat : nav.tokensByProp desktop → space.24). */
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .header {
     padding-inline: var(--pqr-space-48);
     padding-block: var(--pqr-space-26);

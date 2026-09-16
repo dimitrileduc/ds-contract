@@ -6,7 +6,7 @@
  * des tokens :
  *   Mobile   = base (components.pqr.css — mobile-first, classe `.sav`)
  *   Tablette = @media (min-width: 768px)   ← {breakpoint.tablette}
- *   Desktop  = @media (min-width: 992px)   ← {breakpoint.desktop}
+ *   Desktop  = @media (min-width: 1200px)   ← {breakpoint.desktop}
  *   Wide     = @media (min-width: 2000px)  ← {breakpoint.wide}
  * La typographie n'est PAS ici : tokens.pqr.css porte ses blocs @media
  * (typography/h2 = 24/24/32/40, typography/body = 16/16/18/18).
@@ -20,7 +20,7 @@
  *     Mobile/Tablette/Wide (342/738/1550 de large) et pleine largeur en Desktop —
  *     `declared` n'a pas de canal par mode : insets recopiés ici ;
  *   · le CTA est FILL en Mobile/Tablette et HUG en Desktop/Wide — une part instance
- *     ne porte aucun canal par mode : étiré ici sous 992 ;
+ *     ne porte aucun canal par mode : étiré ici sous 1200 ;
  *   · le partage Desktop/Wide de la rangée entre carte texte et colonne image
  *     (canvas 503/407 et 651/637, deux FILL) n'a pas d'orthographe sans chiffre
  *     tapé : partage ÉGAL de l'espace libre (flex-basis 0), déviation nommée.
@@ -43,7 +43,7 @@
 }
 
 /* Mobile + Tablette : le CTA remplit la carte (canvas : Bouton FILL 294 / 690). */
-@media (max-width: 991.98px) {
+@media (max-width: 1199.98px) {
   .s_pqr_sav.sav .sav__Bouton > .button {
     width: 100%;
     justify-content: center;
@@ -61,7 +61,7 @@
  *   · la seconde masque le <br> — le gabarit QWeb écrit ici à la main pose un
  *     élément réel (l'éditeur inline d'Odoo le manipule mieux qu'un « \n »), et
  *     aucune valeur de `white-space` n'agit sur un <br>. */
-@media (max-width: 991.98px) {
+@media (max-width: 1199.98px) {
   .s_pqr_sav.sav .sav__vousRencontrezUnProblmeA {
     white-space: normal;
   }
@@ -82,10 +82,10 @@
   }
 }
 
-/* Desktop ≥ 992 : padding 56 / 89, rangée en ligne (texte à gauche = row-reverse),
+/* Desktop ≥ 1200 : padding 56 / 89, rangée en ligne (texte à gauche = row-reverse),
  * padding-inline de rangée 89, hauteur 505 ; carte 48 tout autour ; colonne image
  * sans padding ; photo 504. Fond pleine largeur (canvas : 1200 sur 1200). */
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .s_pqr_sav.sav {
     padding-inline: var(--pqr-space-56);
     padding-block: var(--pqr-space-89);
@@ -158,11 +158,11 @@
   }
 }
 
-/* Desktop SEUL (992–1599.98) : le CTA est dessiné FIXED 279 (size.sav.cta-w-desktop,
+/* Desktop SEUL (1200–1999.98) : le CTA est dessiné FIXED 279 (size.sav.cta-w-desktop,
  * minté from-dump) — une part instance n'a pas de canal par mode. (La photo porte un
  * recadrage CROP à transformation propre sur ce mode : sans orthographe CSS, le
  * contain du contrat est gardé — mesuré plus proche que cover — déviation nommée.) */
-@media (min-width: 992px) and (max-width: 1599.98px) {
+@media (min-width: 1200px) and (max-width: 1999.98px) {
   .s_pqr_sav.sav .sav__Bouton > .button {
     width: var(--pqr-size-sav-cta-w-desktop);
     justify-content: center;

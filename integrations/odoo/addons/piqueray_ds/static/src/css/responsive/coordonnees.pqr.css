@@ -6,7 +6,7 @@
  * les breakpoints des jetons :
  *   Mobile   = base (components.pqr.css — mobile-first, classe `.coordonnees`)
  *   Tablette = @media (min-width: 768px)   ← {breakpoint.tablette}
- *   Desktop  = @media (min-width: 992px)   ← {breakpoint.desktop}
+ *   Desktop  = @media (min-width: 1200px)   ← {breakpoint.desktop}
  *   Wide     = @media (min-width: 2000px)  ← {breakpoint.wide}
  * Le générateur émet déjà ces mêmes déclarations sous les classes
  * `.coordonnees--presentation-<mode>` — mais AUCUN QWeb ne pose ces classes sur le
@@ -94,13 +94,13 @@
   }
 }
 
-/* ---- Desktop ≥ 992 -------------------------------------------------------- */
+/* ---- Desktop ≥ 1200 -------------------------------------------------------- */
 /* La section passe CÔTE À CÔTE : le plan à gauche, le panneau à droite, tous deux
  * étirés sur la hauteur de la rangée que le PANNEAU décide. Le panneau prend sa
  * largeur fixe (400 = size.coordonnees.panneau-desktop) et ne fléchit pas ; le
  * plan, en remplissage, absorbe les 800 restants — les deux tiers exacts de la
  * planche 1200. Les informations reviennent à UNE colonne (contenu 304). */
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .s_pqr_coordonnees.coordonnees {
     flex-direction: row;
     align-items: stretch;

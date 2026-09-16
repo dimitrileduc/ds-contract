@@ -636,7 +636,7 @@
   row-gap: var(--pqr-space-80);
   padding-bottom: var(--pqr-space-80);
 }
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .o_pqr_page {
     row-gap: var(--pqr-space-128);
     padding-bottom: var(--pqr-space-128);
@@ -664,7 +664,7 @@
    gap 12 parce que la section n'était pas gouvernée : elle n'était qu'un cadre
    autour du widget. Depuis ds.google-reviews 3.0.0, la section EST le contrat —
    elle porte sa propre disposition, son écart (32 / 32 / 15 / 40) et son
-   alignement (à gauche sous 992, centré au-delà). Garder ces déclarations ici
+   alignement (à gauche sous 1200, centré au-delà). Garder ces déclarations ici
    les écrasait en silence : l'écart tombait à 12 et l'en-tête restait centré.
    Ne subsiste que la largeur du widget interne, qui n'appartient à aucun contrat. */
 .s_pqr_google_reviews_section .google-reviews__avisGoogle {

@@ -6,7 +6,7 @@
  * des tokens :
  *   Mobile   = base (components.pqr.css — mobile-first, classe `.devis`)
  *   Tablette = @media (min-width: 768px)
- *   Desktop  = @media (min-width: 992px)
+ *   Desktop  = @media (min-width: 1200px)
  *   Wide     = @media (min-width: 2000px)
  * Chaque bloc recopie les déclarations que components.pqr.css émet pour la classe
  * `.devis--presentation-<mode>` — même source, même vocabulaire, rien d'autre.
@@ -17,7 +17,7 @@
  *
  * Faits CODE-ONLY, nommés dans les descriptions des parts du contrat :
  *   · le CTA est FILL en Mobile/Tablette et HUG en Desktop/Wide — une part instance
- *     ne porte aucun canal par mode : étiré ici sous 992 ;
+ *     ne porte aucun canal par mode : étiré ici sous 1200 ;
  * Le saut de ligne du titre n'est PAS ici : règle owner du 2026-09-02, « un saut de
  * ligne est du contenu, et un saut vaut pour tous les modes » — il vit dans le
  * contenu des pages (<br/>), comme le hero. Sur le canvas il n'est explicite que sur
@@ -40,7 +40,7 @@
  * Le cadre de la part est un enfant HUG de la colonne (align-items: center) : sans
  * l'étirer, le width 100 % du bouton vaut 100 % de son contenu — mesuré 303 au lieu
  * de 342/738 le 2026-09-02. Les deux sont donc étirés. */
-@media (max-width: 991.98px) {
+@media (max-width: 1199.98px) {
   .s_pqr_devis.devis .devis__Bouton {
     width: 100%;
   }
@@ -61,9 +61,9 @@
   }
 }
 
-/* Desktop ≥ 992 : hauteur 358, colonne sans padding (la borne 900 suffit),
+/* Desktop ≥ 1200 : hauteur 358, colonne sans padding (la borne 900 suffit),
  * voile en plateau 0,55 sur 25 stops. */
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .s_pqr_devis.devis {
     min-height: var(--pqr-size-devis-root-h-desktop);
   }

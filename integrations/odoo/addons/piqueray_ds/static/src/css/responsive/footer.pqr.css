@@ -6,7 +6,7 @@
  * breakpoints des jetons — même forme que responsive/header.pqr.css :
  *   Mobile   = base (components.pqr.css, mobile-first)
  *   Tablette = @media (min-width: 768px)   ← {breakpoint.tablette}
- *   Desktop  = @media (min-width: 992px)   ← {breakpoint.desktop}
+ *   Desktop  = @media (min-width: 1200px)   ← {breakpoint.desktop}
  *   Wide     = @media (min-width: 2000px)  ← {breakpoint.wide}
  * Chaque bloc recopie les déclarations que components.pqr.css émet pour la
  * classe `.footer--presentation-<mode>` (Odoo ne pose jamais cette classe).
@@ -16,7 +16,7 @@
  * les blocs @media. Le libellé du CTA suit typography/button/size (16·16·16·18).
  *
  * TROIS FAITS CODE-ONLY (aucun canal par mode sur une part instance) :
- *   · la typographie des colonnes de contact — 20/14 sous 992 px, 24/18 au-delà,
+ *   · la typographie des colonnes de contact — 20/14 sous 1200 px, 24/18 au-delà,
  *     titre en Medium. ds.footer-column est figé à 24/18 en Regular et compte 36
  *     instances vivantes ailleurs : le rendre responsive (et corriger sa graisse,
  *     que les QUATRE usages surchargent en Medium) est un pivot différé — journal
@@ -71,9 +71,9 @@
   }
 }
 
-/* ---- Desktop ≥ 992 (et Wide, sauf mention contraire) ---------------------- */
+/* ---- Desktop ≥ 1200 (et Wide, sauf mention contraire) ---------------------- */
 
-@media (min-width: 992px) {
+@media (min-width: 1200px) {
   .footer[data-pqr-shell="footer"] {
     padding-inline: var(--pqr-space-56);
     padding-top: var(--pqr-space-128);
@@ -134,9 +134,9 @@
   }
 }
 
-/* ---- Desktop SEUL, 992 → 1599 : la ligne basse ---------------------------- */
+/* ---- Desktop SEUL, 1200 → 1999 : la ligne basse ---------------------------- */
 
-@media (min-width: 992px) and (max-width: 1599.98px) {
+@media (min-width: 1200px) and (max-width: 1999.98px) {
   /* La maquette desktop n'a pas de colonne « Suivez-nous » : les mêmes icônes
    * vivent en bas à droite, à 24 px, sur la ligne du copyright. */
   .footer .footer__col5 {
