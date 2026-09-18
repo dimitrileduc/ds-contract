@@ -288,3 +288,14 @@ réponses 503 à t=16 s et t=31 s** (sondage à 15 s), puis la nouvelle barre. C
 « Portes d'entrée », aucune entrée « Rendez-vous ». L'entrée /shop servie est celle qui préexistait (« Boutique ») : la nôtre
 n'a pas été créée, garde par adresse tenue. Les tampons `data-vxml` du contenu enregistré en base restent 19.0.1.19.0 (contenu, pas
 gabarit — connu). **À rapatrier dans DS un jour** : les migrations client 22 à 25 et `models/website.py`, `odoo-bridge.css`.
+
+### Écart client (2026-09-17 → 18, sans gouvernance, GO owner « pas besoin de gouverner ») — deux icônes reviennent, le menu bascule à 1290
+
+Deux jours après 3.1.1, la boutique s'ouvre et n'a **aucune porte d'entrée** (zéro lien vers `/shop/cart` sur
+piqueray-srl.odoo.com). Le dépôt client remet **compte et panier** dans la barre (`ODOO-045`, nœud `icons-nav`
+2804:65652, sur les gabarits natifs `website_sale.header_cart_link` / `portal.user_dropdown` / `portal.user_sign_in`),
+et pose un **seuil de menu à 1290** distinct de la grille (`ODOO-044` : six entrées + logo + icônes = 1311 px mesurés).
+Le contrat 3.1.1 est donc **faux sur les icônes**, et le registre 2.0.0 a perdu `user` / `cart` qu'on réintroduit hors
+registre. Rien n'est porté ici pour l'instant ; côté client c'est en prod depuis le 18/09 09:12 (`19.0.1.31.0`, réexprimé sur le
+seuil Desktop 1200, revue de code passée) — voir `specs/tiny/derive-client-boutique-portail-icones.md` pour l'ordre du
+rapatriement et ce qui reste à trancher.
